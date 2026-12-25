@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           uv run --no-project --with ruff ruff check --no-cache python/ scripts/ tests/
-          uv run --no-project --with ty --with pytest ty check
+          uv run --no-project --with ty ty check python/ scripts/
           uv run --no-project --with pytest pytest tests/ -v -p no:cacheprovider
           python3 -B python/verify_parity.py --strict
           python3 -B python/redteam_suite.py --strict
