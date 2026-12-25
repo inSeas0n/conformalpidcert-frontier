@@ -16,7 +16,7 @@
 [![Palomar 5/5](https://img.shields.io/badge/Palomar-5%2F5%20Kernels-0D7A44)](comparator.json)
 [![Golden Parity](https://img.shields.io/badge/Golden%20Vectors-128%2F128%20(r%3D1.0)-7C3AED)](artifacts/parity_receipt.json)
 [![Dual TCB](https://img.shields.io/badge/Tier--1%20Dual%20TCB-0.5950%25-C5221F)](docs/TRUSTED_BASE.md)
-[![License](https://img.shields.io/badge/License-MIT%20%7C%20CC0%20%7C%20CC--BY--4.0-465366)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25641189.svg)](https://doi.org/10.5281/zenodo.25641189)
 
 Pure-`Init` Lean `4.37.0` (`0` Mathlib, `0 sorry`, `0 native_decide`, `0 Classical.choice`, `0 Quot.sound`, axioms strictly $`\subseteq \{\mathrm{propext}\}`$) formal verification and zero-dependency Python exact-rational / outward-interval reference engine for **Anastasios N. Angelopoulos, Emmanuel J. Candès, and Ryan J. Tibshirani (NeurIPS 2023, [`arXiv:2307.16895`](https://arxiv.org/abs/2307.16895))**, *"Conformal PID Control for Time Series Prediction"*.
 

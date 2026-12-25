@@ -1,7 +1,7 @@
 # ConformalPidCert — Pure-Init Lean 4.37.0 Verification of Conformal PID Control (`arXiv:2307.16895`)
 > Formal 5-pillar proofs (P1-P5), constructive sublinearity (`o(1)`), 8 BugCert disproofs (W1-W8), zero-dep Python exact-rational/outward-interval engine, red-team suite (RT1-RT4), and read-only Channel-1 Connectome wave-drift audit for Angelopoulos, Candes & Tibshirani (NeurIPS 2023, arXiv:2307.16895), consuming 6/12 pillars of verbatim ConstellationCore v1.6.0 (RatQ, LinAlg, CertComb, WireJson, PairwiseWitness, BugCert; 30 refs, 0 duplicates).
-> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with the authors of arXiv:2307.16895, UC Berkeley, Stanford, CMU, Google/DeepMind/Alphabet, or Springer Nature.
-> Version: `v1.0.0` (Local Seal) | Canon: ConstellationCore v1.6.0 (https://doi.org/10.5281/zenodo.25638756)
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; unaffiliated with authors/UCB/Stanford/CMU/Google/DeepMind/Alphabet/Springer Nature.
+> Version: `v1.0.0` (DOI 10.5281/zenodo.25641189, Concept zenodo.25641188) | Canon: ConstellationCore v1.6.0 (10.5281/zenodo.25638756)
 
 ## Verified Metrics (0 B GPU)
 - Lean 4.37.0 (`lake_dir = "lean"`): 18 positive modules (17 project + 1 vendored `ConstellationCoreSingle.lean` v1.6.0; 0 Mathlib/sorry/native_decide)
