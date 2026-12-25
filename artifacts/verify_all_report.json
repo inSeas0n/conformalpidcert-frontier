@@ -1,0 +1,135 @@
+{
+  "schema_version": "conformalpidcert.verify_all.v1",
+  "ok": true,
+  "strict": true,
+  "vendor_pin": {
+    "ok": true,
+    "version": "1.6.0",
+    "sha256": "aa3d18ed6de75b19050bd8e0b7acca3351fb356badb751b01542c44d2dffefe1",
+    "bytes": 246695
+  },
+  "lean_verification": {
+    "ok": true,
+    "lake_build_ok": true,
+    "verify_axioms_rc": 0,
+    "challenge_rc": 0,
+    "verify_axioms_pins": 170,
+    "challenge_pins": 54,
+    "namespace_axiom_splits": {
+      "ConformalPidCert": [
+        1,
+        1
+      ],
+      "ConformalPidCert.BugInjection": [
+        5,
+        5
+      ],
+      "ConformalPidCert.Core": [
+        2,
+        94
+      ],
+      "ConformalPidCert.Proofs": [
+        10,
+        51
+      ],
+      "ConformalPidCert.Spec": [
+        0,
+        1
+      ]
+    },
+    "disallowed_axioms": []
+  },
+  "golden_vectors_parity": {
+    "ok": true,
+    "emitted_sha256": "d26e7566245ce3a678a6a36afc819fddbac53a2a79fefece4d63843db69161f7",
+    "disk_sha256": "d26e7566245ce3a678a6a36afc819fddbac53a2a79fefece4d63843db69161f7",
+    "total_vectors": 128,
+    "exact_matches": 128,
+    "agreement_rate": 1.0,
+    "pearson_r": 1.0,
+    "max_abs_drift": 0.0
+  },
+  "redteam_suite": {
+    "ok": true,
+    "classes_passed": 4,
+    "classes_total": 4
+  },
+  "negative_controls": {
+    "ok": true,
+    "total": 9,
+    "passed": 9,
+    "results": [
+      {
+        "file": "neg_01_nonmonotone_h_claimed_safe.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_02_inverted_feedback_claimed_safe.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_03_linear_drift_pctrl_claimed_covered.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_04_unbounded_scorecaster_claimed_in_range.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_05_undersaturated_integrator_claimed_admissible.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_06_unbounded_loss_crc_claimed_bounded.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_07_app_d_clipped_q_claimed_covers.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_08_dual_tcb_vendor_gaming_claimed_valid.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      },
+      {
+        "file": "neg_09_static_eta0_claimed_valid.lean",
+        "rc": 1,
+        "genuine_refutation": true
+      }
+    ]
+  },
+  "dual_tcb": {
+    "ok": true,
+    "disk_receipt_parity_ok": true,
+    "anti_goodhart_vendor_excluded": true,
+    "tier1_spec_loc": 35,
+    "project_owned_loc": 5882,
+    "tier1_percent": 0.595,
+    "vendored_canon_loc": 4492,
+    "full_repo_loc": 10374,
+    "self_test_passed": 8,
+    "self_test_total": 8
+  },
+  "comparator": {
+    "ok": true,
+    "comparator_hash": "1210173319a0be312c92a260d14e689bd8a20772c7ccee1ae95bc1b04728dfc3",
+    "theorem_count": 54
+  },
+  "channel1_audit": {
+    "ok": true
+  },
+  "hygiene": {
+    "ok": true,
+    "root_lean_toolchain_absent": true,
+    "crlf_files": [],
+    "leaks": []
+  }
+}

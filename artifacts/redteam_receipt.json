@@ -1,0 +1,114 @@
+{
+  "schema_version": "conformalpidcert.redteam.v1",
+  "ok": true,
+  "gpu_vram_mib": 0,
+  "classes_passed": 4,
+  "classes_total": 4,
+  "classes": [
+    {
+      "class": "RT1_REGIME_SHIFT_AND_LINEAR_DRIFT",
+      "ok": true,
+      "w3_linear_drift_p_control_avg_err": [
+        1,
+        1
+      ],
+      "w3_p_control_q100": [
+        891,
+        100
+      ],
+      "w3_p_control_s100": [
+        20,
+        1
+      ],
+      "w3_aci_isomorphism_verified": true,
+      "w4_static_conformal_avg_err": [
+        1,
+        1
+      ],
+      "pi_all_steps_within_bound": true,
+      "pi_avg_err": [
+        2,
+        15
+      ],
+      "pid_trend_all_steps_within_bound": true,
+      "pid_trend_avg_err": [
+        7,
+        60
+      ],
+      "pid_ewma_all_steps_within_bound": true,
+      "pi_mean_abs_gap": [
+        409955546924249976142871352014290347424083506443,
+        106641834391093640523527512462455876621059852400
+      ],
+      "pid_trend_mean_abs_gap": [
+        334452754272931671193177587633886951756688191,
+        149822112230785507225461425527301306200144800
+      ],
+      "pid_strictly_tighter_than_pi": true
+    },
+    {
+      "class": "RT2_ADVERSARIAL_SCORECASTER_IMMUNITY",
+      "ok": true,
+      "hostile_bounded_within_bound": true,
+      "hostile_bounded_avg_err": [
+        4,
+        25
+      ],
+      "sawtooth_bounded_within_bound": true,
+      "sawtooth_bounded_avg_err": [
+        3,
+        20
+      ],
+      "w5_unbounded_shifted_residual": [
+        5,
+        1
+      ],
+      "w5_unbounded_breached_bound": true,
+      "w5_unbounded_avg_err": [
+        1,
+        1
+      ]
+    },
+    {
+      "class": "RT3_APPENDIX_D_CLIPPING_AND_UNDERSATURATION",
+      "ok": true,
+      "unclipped_within_bound": true,
+      "unclipped_avg_err": [
+        3,
+        25
+      ],
+      "w8_clipped_avg_err": [
+        1,
+        1
+      ],
+      "w8_clipped_breached": true,
+      "w6_undersaturated_avg_err": [
+        1,
+        1
+      ],
+      "w6_undersaturated_breached": true
+    },
+    {
+      "class": "RT4_ONLINE_CONTINUOUS_CRC_AND_TRAPS",
+      "ok": true,
+      "crc_all_steps_within_bound": true,
+      "crc_avg_risk": [
+        2957,
+        12000
+      ],
+      "crc_abs_avg_dev": [
+        557,
+        12000
+      ],
+      "crc_final_bound": [
+        1,
+        15
+      ],
+      "outward_f64_gate_verdict": "CERTIFIED_WITHIN_BOUND",
+      "w1_nonmonotone_h_breach_confirmed": true,
+      "w2_inverted_feedback_breach_confirmed": true,
+      "w7_unbounded_loss_breach_confirmed": true,
+      "cp06_rational_pole_odd_41pts": true
+    }
+  ]
+}

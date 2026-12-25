@@ -1,0 +1,42 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "ConformalPidCert: Pure-Init Lean 4.37.0 Verification of Conformal PID Control for Time Series Prediction (arXiv:2307.16895)",
+  "version": "1.0.0",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/conformalpidcert-frontier",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "Python"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + Python 3 (stdlib only, 0 B GPU)",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "conformal prediction",
+    "conformal PID control",
+    "time series uncertainty quantification",
+    "adaptive conformal inference",
+    "conformal risk control",
+    "Lean 4",
+    "formal verification",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) formal verification and zero-dependency Python exact-rational / outward-interval reference engine for Anastasios N. Angelopoulos, Emmanuel J. Candes, and Ryan J. Tibshirani (NeurIPS 2023, arXiv:2307.16895) consuming verbatim ConstellationCore v1.6.0 (6/12 pillars: RatQ, LinAlg, CertComb, WireJson, PairwiseWitness, BugCert; 30 refs, 0 duplicates): 170 project-owned public theorems (18 zero-axiom [], 152 [propext], 0 Classical.choice, 0 Quot.sound), 54 Challenge.lean examples / 54 axiom pins (5/5 Palomar kernels), constructive eq:long-run-coverage o(1) sublinearity, 8 BugCert constructive failure disproofs (W1-W8), 128/128 balanced golden vectors verified bit-for-bit against python/conformal_pid_engine.py (r = 1.0, 0.0 drift), 4/4 adversarial time-series red-team classes (RT1-RT4), read-only Channel-1 Connectome wave-drift audit, 9/9 lowercase neg/ kernel refutations, 8/8 AST-hardened Dual-TCB self-tests, and 0.5950% Tier-1 Dual-TCB (35 / 5,882 project LOC; 10,374 positive full-repo LOC, 0.3374%; 10,410 total LOC, 0-LOC delta vs rc). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by the authors of arXiv:2307.16895, UC Berkeley, Stanford University, Carnegie Mellon University, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio."
+}

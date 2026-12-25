@@ -1,0 +1,43 @@
+{
+  "title": "ConformalPidCert: Pure-Init Lean 4.37.0 Verification of Conformal PID Control for Time Series Prediction (arXiv:2307.16895)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) formal verification and zero-dependency Python exact-rational / outward-interval reference engine grounded in Anastasios N. Angelopoulos, Emmanuel J. Candes, and Ryan J. Tibshirani (NeurIPS 2023, <code>arXiv:2307.16895</code>), <em>Conformal PID Control for Time Series Prediction</em>. Consuming <strong>6/12 pillars</strong> of verbatim vendored <code>ConstellationCore v1.6.0</code> (<code>RatQ</code>, <code>LinAlg</code>, <code>CertComb</code>, <code>WireJson</code>, <code>PairwiseWitness</code>, <code>BugCert</code>; 30 canon refs, 0 duplicates), <code>ConformalPidCert</code> certifies all five pillars (<code>P1</code>–<code>P5</code>): Proposition 1 Quantile Tracking and Section 2.1 exact Gibbs–Candes ACI isomorphism, Proposition 2 nonlinear saturating integrator induction, constructive <code>eq:long-run-coverage</code> <code>o(1)</code> sublinearity, and exact zero-float rational-pole saturation, Theorem 1 full Conformal PID (<code>Eq. 3 / Eq. 5 / Eq. 11</code>) with arbitrary bounded scorecasters and <code>LinAlg</code> linear-filter scorecasters, Proposition 3 online <code>[0, 1]</code> continuous-loss Conformal Risk Control, and Pillar 5 instantiated 8-class compositional safety, Appendix D unclipped saturation, <code>PairwiseWitness</code> 28-pair separation, Anti-Goodhart Dual-TCB dominance, and <strong>8</strong> constructive <code>BugCert</code> failure disproofs (<code>W1</code>–<code>W8</code>).</p><p>Across 18 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (17 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code> v1.6.0), the campaign establishes <strong>170</strong> audited project-owned public theorems (<strong>18</strong> zero-axiom <code>[]</code>, <strong>152</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>), <strong>54</strong> anonymous headline restatements with <strong>54</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>9/9</strong> lowercase failing negative controls under <code>lean/neg/</code>, and <strong>128/128</strong> Lean-emitted balanced golden vectors verified bit-for-bit against <code>python/conformal_pid_engine.py</code> (<code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, <code>max_abs_drift = 0.0</code>), alongside <strong>4/4</strong> adversarial time-series red-team classes (<code>RT1</code>–<code>RT4</code>) and a strictly read-only Channel-1 Connectome wave-drift audit. Anti-Goodhart Dual-TCB accounting places Tier-1 specifications at <strong>0.5950%</strong> (35 / 5,882 project-owned code LOC excluding 4,492 LOC vendored canon; 10,374 positive full-repo LOC, 0.3374%; 10,410 total LOC with 0-LOC delta vs. <code>rc trust-audit boundary</code>).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all Lean proofs, negative controls, golden-vector parity checks, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by the authors of <code>arXiv:2307.16895</code>, UC Berkeley, Stanford University, Carnegie Mellon University, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "conformal prediction",
+    "conformal PID control",
+    "time series uncertainty quantification",
+    "adaptive conformal inference",
+    "conformal risk control",
+    "Lean 4",
+    "formal verification",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25638756",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2307.16895",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "conformalpidcert.parity_receipt.v1",
+  "pass": true,
+  "ok": true,
+  "golden_vectors_sha256": "d26e7566245ce3a678a6a36afc819fddbac53a2a79fefece4d63843db69161f7",
+  "total_vectors": 128,
+  "exact_matches": 128,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "max_abs_drift": 0.0,
+  "families": {
+    "p1_aci_isomorphism": 16,
+    "p1_quantile_tracker": 16,
+    "p2_integrator_trajectories": 16,
+    "p2_rational_pole_pointwise": 16,
+    "p3_full_pid_trajectories": 16,
+    "p3_linalg_scorecaster_pid": 16,
+    "p4_online_crc_continuous": 16,
+    "p5_disproofs_and_tcb": 16
+  },
+  "mismatches": []
+}

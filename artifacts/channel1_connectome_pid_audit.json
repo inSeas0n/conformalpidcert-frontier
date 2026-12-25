@@ -1,0 +1,103 @@
+{
+  "schema_version": "conformalpidcert.channel1_pid_audit.v1",
+  "ok": true,
+  "read_only_enforced": true,
+  "external_writes": 0,
+  "gpu_vram_mib": 0,
+  "ev_calibration_stream": {
+    "telemetry": {
+      "source_mode": "live_read_only",
+      "uri_mode": "ro",
+      "rows_total": 75,
+      "rows_resolved": 75,
+      "stream_sha256": "10c0ffeaeee14f968503c5ce84fbae1ced6ae2112cc3208b2b9408c931621c54"
+    },
+    "alpha": [
+      1,
+      10
+    ],
+    "b": [
+      2,
+      1
+    ],
+    "c": [
+      1,
+      1
+    ],
+    "static_avg_err": [
+      13,
+      15
+    ],
+    "p_ctrl_avg_err": [
+      16,
+      75
+    ],
+    "p_ctrl_within_bound": true,
+    "p_ctrl_aci_isomorphism": true,
+    "pi_ctrl_avg_err": [
+      4,
+      25
+    ],
+    "pi_ctrl_within_bound": true,
+    "pi_ctrl_avg_radius": [
+      6403958621412125404862644934744431331,
+      11366424087596025937595028688168903500
+    ],
+    "pid_ewma_avg_err": [
+      2,
+      15
+    ],
+    "pid_ewma_abs_avg_dev": [
+      1,
+      30
+    ],
+    "pid_ewma_final_bound": [
+      8,
+      75
+    ],
+    "pid_ewma_within_bound": true,
+    "pid_ewma_avg_radius": [
+      9866684661907906969507435028788711574162240673327524537600105853476131216951832246161226788680322025117033,
+      19581483821803714964107963773765000000000000000000000000000000000000000000000000000000000000000000000000000
+    ],
+    "pid_outward_f64_gate": "CERTIFIED_WITHIN_BOUND"
+  },
+  "reflex_ab_crc_stream": {
+    "telemetry": {
+      "source_mode": "live_read_only",
+      "proposals_count": 13,
+      "risk_steps": 26,
+      "nominal_alpha": [
+        1,
+        20
+      ],
+      "stream_sha256": "0e3a10190217c7a7eaf3161f2045433eedb62e4596e14e0d1cc6fa1afdc5a63d"
+    },
+    "alpha": [
+      1,
+      5
+    ],
+    "b": [
+      2,
+      1
+    ],
+    "c": [
+      1,
+      1
+    ],
+    "crc_avg_risk": [
+      457,
+      2000
+    ],
+    "crc_abs_avg_dev": [
+      57,
+      2000
+    ],
+    "crc_final_bound": [
+      3,
+      13
+    ],
+    "crc_within_bound": true,
+    "crc_outward_f64_gate": "CERTIFIED_WITHIN_BOUND"
+  }
+}

@@ -1,0 +1,219 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "ConformalPidCert: Pure-Init Lean 4.37.0 Verification of Conformal PID Control for Time Series Prediction (arXiv:2307.16895)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) formal verification
+    and zero-dependency Python exact-rational / outward-interval reference engine for Anastasios
+    N. Angelopoulos, Emmanuel J. Candes, and Ryan J. Tibshirani (NeurIPS 2023, arXiv:2307.16895),
+    "Conformal PID Control for Time Series Prediction". Consumes verbatim vendored
+    `ConstellationCore v1.6.0` (`RatQ`, `LinAlg`, `CertComb`, `WireJson`, `PairwiseWitness`,
+    `BugCert`; 6/12 pillars, 30 canon references, 0 duplicate candidates, `PIN_VERIFIED`) to
+    formalize all five pillars: P1 Proposition 1 Quantile Tracker `|E_T|/T <= (b + eta)/(eta*T)`,
+    pinball loss/subgradient identity, and Section 2.1 exact Gibbs-Candes ACI algebraic
+    isomorphism `q_t = 1 - alpha_t`; P2 Proposition 2 nonlinear saturating integrator exact
+    two-sided induction `|E_T|/T <= (c*h(T) + 1)/T`, constructive admissible and sublinear
+    envelopes (`hConst`, `hLog2Int`, `hSqrtInt`), constructive `eq:long-run-coverage` `o(1)`
+    convergence (`long_run_coverage_vanishes`), and exact zero-float rational-pole saturating
+    integrator satisfying `eq:saturation`, odd symmetry, sign preservation, and boundedness;
+    P3 Theorem 1 full Conformal PID (`Eq. 11`) with arbitrary bounded scorecasters
+    `qhat_t in [-b/2, b/2]`, `Eq. 3 -> Eq. 5 / Eq. 11` reparameterization, and
+    `ConstellationCore.LinAlg` clamped linear-filter scorecasters; P4 Proposition 3 online
+    continuous-loss `[0, 1]` Conformal Risk Control `|sum(L_t - alpha)| <= c*h(T) + 1`; and
+    P5 unclipped saturation (`CP08`), instantiated 8-class compositional domain safety (`CP09`)
+    and `CertComb.checkAllZip` trace parity, 28-pair `PairwiseWitness` witness separation,
+    Anti-Goodhart Dual-TCB dominance (`CP10`), and 8 constructive `BugCert` failure disproofs
+    covering `W1-W8`. Across 18 positive Pure-Init Lean modules under `lean/` (`lake_dir = "lean"`,
+    17 project-owned + 1 verbatim vendored `ConstellationCoreSingle.lean` v1.6.0), proves 170
+    audited project-owned public theorems (18 zero-axiom `[]`, 152 `[propext]`, 0
+    `Classical.choice`, 0 `Quot.sound`), restates 54 anonymous headline examples with 54
+    `#guard_msgs` axiom pins (`10 []`, `44 [propext]`) in `lean/Challenge.lean`, refutes 9/9
+    lowercase failing negative controls (`lean/neg/neg_01..09.lean`), verifies 128/128
+    Lean-emitted balanced golden vectors bit-for-bit against `python/conformal_pid_engine.py`
+    (`agreement_rate = 1.0`, `pearson_r = 1.0`, `max_abs_drift = 0.0`), passes 4/4 adversarial
+    time-series red-team classes (`RT1-RT4`), runs strictly read-only Channel-1 Connectome
+    wave-drift audits (`?mode=ro`, 0 external writes, 0 B GPU, deterministic CI fallback), and
+    enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of 0.5950% (35 / 5,882 project-owned LOC
+    excluding 4,492 LOC vendored canon; 10,374 positive full-repo LOC, 0.3374%; 10,410 total LOC
+    with 0-LOC delta vs. `rc trust-audit boundary`). Independently replayed across 5/5 Lean 4
+    kernels (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`,
+    `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "stat.ML"
+    - "cs.LG"
+    - "cs.SY"
+    - "cs.LO"
+  msc2020:
+    - "62G15"
+    - "93C40"
+    - "68T05"
+    - "68V15"
+
+sources:
+  - title: "Conformal PID Control for Time Series Prediction"
+    authors:
+      - "Anastasios N. Angelopoulos"
+      - "Emmanuel J. Candes"
+      - "Ryan J. Tibshirani"
+    id: "https://arxiv.org/abs/2307.16895"
+    type: "conference"
+    location: "NeurIPS 2023; Propositions 1-3, Theorem 1, Section 2.1 ACI isomorphism, eq:saturation (Eq. 4), Eq. 3 / Eq. 5 / Eq. 11, and Appendix D clipped ACI"
+    relationship: "formalizes"
+    license: "arXiv"
+    author_endorsement: "none"
+    note: "Primary theoretical reference formalized in Pure-Init Lean 4.37.0 (170 audited project-owned public theorems across P1-P5 and 8 BugCert disproofs W1-W8) and verified 1:1 against 128 balanced golden vectors."
+  - title: "ConstellationCore v1.6.0: Shared Pure-Init Lean 4 Verification Canon"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25638756"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (246,695 B, 5,525 raw lines / 4,492 stripped code LOC, commit 6ef47419b983a5acbe5f3e34ded077ec5ae4ff17, SHA-256 aa3d18ed6de75b19050bd8e0b7acca3351fb356badb751b01542c44d2dffefe1), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25638756"
+    relationship: "builds-on"
+    note: >-
+      Consumes 6/12 pillars of ConstellationCore v1.6.0 (RatQ, LinAlg, CertComb, WireJson,
+      PairwiseWitness, BugCert; 30 canon references, 0 duplicate candidates).
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json multi-kernel replay convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        9/9 lowercase failing negative controls (`lean/neg/neg_01..09.lean`), 8/8 BugCert
+        constructive disproofs (`W1-W8`), Lean-to-Python exact golden-vector parity (128 balanced
+        vectors across 8 families), zero-dep Python exact rational + outward IEEE-754 interval
+        engine (`python/conformal_pid_engine.py`), 4-class adversarial red-team suite (`RT1-RT4`),
+        read-only Channel-1 Connectome wave-drift audit (`?mode=ro`, 0 writes), 8/8 AST-hardened
+        Dual-TCB self-tests, and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Python 3 verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Lean 4.37.0 proofs, negative controls, golden-vector parity checks, and 5-kernel
+    replays (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`)
+    were independently machine-checked. Independent personal research by Jordan D. Endres; not
+    affiliated with, endorsed by, or sponsored by the authors of arXiv:2307.16895, UC Berkeley,
+    Stanford University, Carnegie Mellon University, Google LLC, Google DeepMind, Alphabet Inc.,
+    or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 18 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 17
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean` v1.6.0; 0 `sorry`,
+    0 Mathlib), 9 lowercase failing negative controls (`lean/neg/neg_01..09.lean`), 128
+    Lean-emitted balanced golden vectors (`agreement_rate = 1.0`, `pearson_r = 1.0`,
+    `max_abs_drift = 0.0`), zero-dep Python `python/{conformal_pid_engine,verify_parity,redteam_suite}.py`,
+    read-only `scripts/channel1_connectome_pid_audit.py`, and 13 pytest tests.
+    `lean/VerifyAxioms.lean` audits all 170 project-owned public theorems (18 `[]`, 152 `[propext]`,
+    0 `Classical.choice`, 0 `Quot.sound`). `lean/Challenge.lean` restates 54 anonymous headline
+    examples and axiom-pins 54 headline theorems (10 `[]`, 44 `[propext]`, 0 `Classical.choice`,
+    0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "ConformalPidCert.Proofs.prop1_quantile_tracker_cum_bound"
+      file: "lean/ConformalPidCert/Proofs/QuantileAci.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.prop1_quantile_tracker_avg_bound"
+      file: "lean/ConformalPidCert/Proofs/QuantileAci.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.cp04_aci_trajectory_isomorphism"
+      file: "lean/ConformalPidCert/Proofs/QuantileAci.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.pinball_loss_eq_subgrad_mul"
+      file: "lean/ConformalPidCert/Proofs/QuantileAci.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.cp01_integrator_upper_step"
+      file: "lean/ConformalPidCert/Proofs/SaturatingIntegrator.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.cp02_integrator_lower_step"
+      file: "lean/ConformalPidCert/Proofs/SaturatingIntegrator.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.prop2_integrator_cum_bound"
+      file: "lean/ConformalPidCert/Proofs/SaturatingIntegrator.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.prop2_integrator_avg_rate"
+      file: "lean/ConformalPidCert/Proofs/SaturatingIntegrator.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.long_run_coverage_vanishes"
+      file: "lean/ConformalPidCert/Proofs/SaturatingIntegrator.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.cp06_rational_pole_saturation"
+      file: "lean/ConformalPidCert/Proofs/SaturatingIntegrator.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.cp06_rational_pole_odd"
+      file: "lean/ConformalPidCert/Proofs/SaturatingIntegrator.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.cp06_rational_pole_bounded"
+      file: "lean/ConformalPidCert/Proofs/SaturatingIntegrator.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.cp06_rational_pole_sign"
+      file: "lean/ConformalPidCert/Proofs/SaturatingIntegrator.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.cp05_scorecaster_shift_invariance"
+      file: "lean/ConformalPidCert/Proofs/ConformalPid.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.thm1_conformal_pid_cum_bound"
+      file: "lean/ConformalPidCert/Proofs/ConformalPid.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.thm1_conformal_pid_avg_rate"
+      file: "lean/ConformalPidCert/Proofs/ConformalPid.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.thm1_pid_linalg_rational_pole_end_to_end"
+      file: "lean/ConformalPidCert/Proofs/ConformalPid.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.prop3_online_crc_cum_bound"
+      file: "lean/ConformalPidCert/Proofs/OnlineRiskControl.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.prop3_online_crc_avg_rate"
+      file: "lean/ConformalPidCert/Proofs/OnlineRiskControl.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.cp08_unclipped_saturation_prevents_miscoverage"
+      file: "lean/ConformalPidCert/Proofs/CompositionalSafety.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.certcomb_pid_trace_pair_sound"
+      file: "lean/ConformalPidCert/Proofs/CompositionalSafety.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.pairwise_w1_to_w8_strictly_separated"
+      file: "lean/ConformalPidCert/Proofs/CompositionalSafety.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.cp09_instantiated_domain_safety"
+      file: "lean/ConformalPidCert/Proofs/CompositionalSafety.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.Proofs.cp10_anti_goodhart_dual_tcb_dominance"
+      file: "lean/ConformalPidCert/Proofs/CompositionalSafety.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.BugInjection.all_8_bugcert_disproofs_pack"
+      file: "lean/ConformalPidCert/BugInjection/PidFailureDisproofs.lean"
+      sorry_count: 0
+    - declaration: "ConformalPidCert.conformalpidcert_frontier_complete_pack"
+      file: "lean/ConformalPidCert.lean"
+      sorry_count: 0
